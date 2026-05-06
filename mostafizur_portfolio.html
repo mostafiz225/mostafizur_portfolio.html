@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mostafizur Rahman — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=Epilogue:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D0F14;--surface:#151820;--surface2:#1C2030;
+  --accent:#4FFFA4;--accent2:#4F9FFF;
+  --text:#F0F2F8;--muted:#8890A8;--border:rgba(255,255,255,0.07);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Epilogue',sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;min-height:100vh}
+a{color:inherit;text-decoration:none}
+
+nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.1rem 2.5rem;
+  border-bottom:1px solid var(--border);
+  background:rgba(13,15,20,0.97);
+  position:sticky;top:0;z-index:50;
+}
+.nav-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;letter-spacing:-0.01em;color:var(--accent)}
+.nav-links{display:flex;gap:1.8rem;list-style:none}
+.nav-links a{font-size:0.8rem;color:var(--muted);letter-spacing:0.06em;text-transform:uppercase;font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--text)}
+
+.section{padding:5rem 2.5rem;max-width:960px;margin:0 auto}
+
+#hero{min-height:90vh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem;padding-bottom:3rem}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(79,255,164,0.08);border:1px solid rgba(79,255,164,0.25);
+  color:var(--accent);font-size:0.72rem;font-weight:500;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:0.35rem 0.9rem;border-radius:2rem;margin-bottom:2rem;
+}
+.dot-pulse{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;display:inline-block}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+.hero-name{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(2.8rem,7vw,5.5rem);
+  line-height:1.02;letter-spacing:-0.03em;
+  color:var(--text);margin-bottom:0.3rem;
+}
+.hero-name .hi{color:var(--muted);font-size:0.45em;font-weight:400;display:block;margin-bottom:0.3rem;letter-spacing:0.05em;text-transform:uppercase}
+.hero-role{font-size:clamp(1rem,2.5vw,1.4rem);color:var(--accent2);font-weight:300;margin-bottom:1.5rem;letter-spacing:-0.01em}
+.hero-summary{max-width:520px;color:var(--muted);font-size:0.95rem;line-height:1.8;margin-bottom:2.5rem}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.7rem 1.6rem;border-radius:0.3rem;
+  font-family:'Epilogue',sans-serif;font-weight:500;font-size:0.875rem;
+  cursor:pointer;border:none;transition:transform 0.15s,opacity 0.15s;
+}
+.btn:hover{transform:translateY(-1px);opacity:0.9}
+.btn-primary{background:var(--accent);color:#0D0F14}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:rgba(255,255,255,0.2)}
+
+.contact-row{display:flex;gap:0.8rem;flex-wrap:wrap;margin-top:2rem}
+.contact-pill{
+  display:inline-flex;align-items:center;gap:0.4rem;
+  font-size:0.8rem;color:var(--muted);
+  border:1px solid var(--border);border-radius:2rem;
+  padding:0.3rem 0.85rem;transition:color 0.2s,border-color 0.2s;
+}
+.contact-pill:hover{color:var(--text);border-color:rgba(255,255,255,0.2)}
+.contact-pill i{font-size:13px}
+
+.sec-label{font-size:0.68rem;font-weight:500;letter-spacing:0.14em;text-transform:uppercase;color:var(--accent);margin-bottom:0.6rem}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(1.6rem,3.5vw,2.2rem);letter-spacing:-0.02em;color:var(--text);margin-bottom:2.5rem}
+
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:0.5rem;overflow:hidden}
+.skill-cat{background:var(--surface);padding:1.25rem 1.5rem}
+.skill-cat-label{font-size:0.72rem;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent2);margin-bottom:0.8rem}
+.skill-tags{display:flex;flex-wrap:wrap;gap:0.4rem}
+.tag{font-size:0.78rem;font-weight:500;background:var(--surface2);color:var(--muted);border:1px solid var(--border);border-radius:0.25rem;padding:0.2rem 0.55rem}
+
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1rem}
+.proj-card{background:var(--surface);border:1px solid var(--border);border-radius:0.6rem;padding:1.4rem;transition:border-color 0.2s,transform 0.2s}
+.proj-card:hover{border-color:rgba(79,255,164,0.25);transform:translateY(-2px)}
+.proj-icon{width:38px;height:38px;border-radius:0.4rem;background:rgba(79,255,164,0.1);display:flex;align-items:center;justify-content:center;margin-bottom:1rem;color:var(--accent)}
+.proj-icon i{font-size:17px}
+.proj-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.3rem}
+.proj-stack{font-size:0.75rem;color:var(--accent2);margin-bottom:0.7rem;font-weight:500}
+.proj-desc{font-size:0.875rem;color:var(--muted);line-height:1.65}
+
+.exp-list{display:flex;flex-direction:column}
+.exp-item{display:grid;grid-template-columns:140px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:1px solid var(--border)}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-date{font-size:0.78rem;color:var(--muted);padding-top:0.15rem;line-height:1.5}
+.exp-role{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.15rem}
+.exp-company{font-size:0.85rem;color:var(--accent);margin-bottom:0.5rem;font-weight:500}
+.exp-desc{font-size:0.875rem;color:var(--muted);line-height:1.65}
+
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:0.6rem;padding:1.4rem 1.6rem;display:flex;align-items:flex-start;gap:1rem}
+.edu-icon{color:var(--accent2);flex-shrink:0;margin-top:0.15rem;font-size:22px}
+.edu-deg{font-family:'Syne',sans-serif;font-weight:700;font-size:0.95rem;margin-bottom:0.1rem}
+.edu-uni{font-size:0.875rem;color:var(--accent);margin-bottom:0.3rem;font-weight:500}
+.edu-year{font-size:0.8rem;color:var(--muted)}
+
+.cert-list{display:flex;flex-direction:column;gap:0.6rem;margin-top:1.5rem}
+.cert-item{display:flex;align-items:center;gap:0.7rem;background:var(--surface);border:1px solid var(--border);border-radius:0.4rem;padding:0.75rem 1rem;font-size:0.875rem}
+.cert-item i{font-size:15px;color:var(--accent);flex-shrink:0}
+
+.extras-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.8rem;margin-top:1.5rem}
+.extra-item{background:var(--surface);border:1px solid var(--border);border-radius:0.4rem;padding:0.9rem 1rem}
+.extra-label{font-size:0.68rem;color:var(--accent2);text-transform:uppercase;letter-spacing:0.1em;font-weight:500;margin-bottom:0.3rem}
+.extra-val{font-size:0.875rem;color:var(--text)}
+
+#contact-section{text-align:center;padding-bottom:6rem}
+.contact-cards{display:flex;justify-content:center;gap:0.8rem;flex-wrap:wrap;margin-top:2rem}
+.contact-card{
+  display:flex;flex-direction:column;align-items:center;gap:0.4rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:0.5rem;
+  padding:1.2rem 1.6rem;min-width:130px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.contact-card:hover{border-color:rgba(79,159,255,0.3);transform:translateY(-2px)}
+.contact-card i{font-size:20px;color:var(--accent2)}
+.contact-card-label{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em}
+.contact-card-val{font-size:0.82rem;color:var(--text);word-break:break-all;text-align:center}
+
+footer{border-top:1px solid var(--border);text-align:center;padding:1.5rem;font-size:0.78rem;color:var(--muted)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.hero-badge{animation:fadeUp 0.5s ease 0.05s both}
+.hero-name{animation:fadeUp 0.5s ease 0.15s both}
+.hero-role{animation:fadeUp 0.5s ease 0.25s both}
+.hero-summary{animation:fadeUp 0.5s ease 0.35s both}
+.hero-cta{animation:fadeUp 0.5s ease 0.45s both}
+.contact-row{animation:fadeUp 0.5s ease 0.55s both}
+
+@media(max-width:650px){
+  nav{padding:1rem 1.2rem}
+  .nav-links{display:none}
+  .section{padding:3.5rem 1.2rem}
+  .exp-item{grid-template-columns:1fr;gap:0.3rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-name">Mostafizur Rahman</span>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact-section">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="section" id="hero">
+  <div class="hero-badge"><span class="dot-pulse"></span> Open to Junior Software Engineer roles</div>
+  <h1 class="hero-name">
+    <span class="hi">Hello, I'm</span>
+    Mostafizur<br>Rahman
+  </h1>
+  <div class="hero-role">Backend Developer &middot; Data Analyst &middot; CS Graduate</div>
+  <p class="hero-summary">Computer Science graduate with strong problem-solving ability and foundational knowledge in software development. Skilled in SQL, Python, and OOP — currently deepening expertise in C# and .NET for scalable backend systems.</p>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary"><i class="fa-solid fa-code"></i> View Projects</a>
+    <a href="#contact-section" class="btn btn-ghost"><i class="fa-solid fa-envelope"></i> Get In Touch</a>
+  </div>
+  <div class="contact-row">
+    <a href="mailto:mostafizurrahman239583@gmail.com" class="contact-pill"><i class="fa-solid fa-envelope"></i> mostafizurrahman239583@gmail.com</a>
+    <a href="tel:+8801792309583" class="contact-pill"><i class="fa-solid fa-phone"></i> +880 1792 309583</a>
+    <a href="https://github.com/mostafiz225" target="_blank" class="contact-pill"><i class="fa-brands fa-github"></i> mostafiz225</a>
+    <a href="https://linkedin.com" target="_blank" class="contact-pill"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    <a href="https://leetcode.com" target="_blank" class="contact-pill"><i class="fa-solid fa-terminal"></i> LeetCode</a>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section" id="skills">
+  <div class="sec-label">What I know</div>
+  <h2 class="sec-title">Skills &amp; tools</h2>
+  <div class="skills-grid">
+    <div class="skill-cat">
+      <div class="skill-cat-label">Languages</div>
+      <div class="skill-tags">
+        <span class="tag">C#</span>
+        <span class="tag">Python</span>
+        <span class="tag">SQL</span>
+        <span class="tag">Java</span>
+        <span class="tag">C</span>
+        <span class="tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-label">Web development</div>
+      <div class="skill-tags">
+        <span class="tag">React</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Django</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-label">Databases</div>
+      <div class="skill-tags">
+        <span class="tag">SQL Server</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">Firebase</span>
+      </div>
+    </div>
+    <div class="skill-cat">
+      <div class="skill-cat-label">Tools &amp; engineering</div>
+      <div class="skill-tags">
+        <span class="tag">Git</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">Excel</span>
+        <span class="tag">OOP</span>
+        <span class="tag">SDLC</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="sec-label">What I've built</div>
+  <h2 class="sec-title">Key projects</h2>
+  <div class="projects-grid">
+    <div class="proj-card">
+      <div class="proj-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+      <div class="proj-title">GlobeTrek</div>
+      <div class="proj-stack">React &middot; Node.js &middot; MySQL &middot; Firebase</div>
+      <p class="proj-desc">Full-stack tour booking and management system. Handled frontend-backend integration, database operations, and user workflow design end-to-end.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon" style="background:rgba(79,159,255,0.1)"><i class="fa-solid fa-bag-shopping" style="color:var(--accent2)"></i></div>
+      <div class="proj-title">MathBazar</div>
+      <div class="proj-stack">Django &middot; MySQL</div>
+      <p class="proj-desc">Online food delivery platform with user authentication, product management, and order processing. Strengthened backend and database design skills.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon" style="background:rgba(200,96,58,0.1)"><i class="fa-solid fa-calculator" style="color:#C8603A"></i></div>
+      <div class="proj-title">Insurance calculator</div>
+      <div class="proj-stack">Java</div>
+      <p class="proj-desc">Logic-based OOP application using conditional rules to calculate insurance premiums — demonstrating clean architecture and algorithmic thinking.</p>
+    </div>
+    <div class="proj-card">
+      <div class="proj-icon" style="background:rgba(79,159,255,0.08)"><i class="fa-solid fa-chart-bar" style="color:var(--accent2)"></i></div>
+      <div class="proj-title">Retail sales analysis</div>
+      <div class="proj-stack">SQL &middot; Power BI</div>
+      <p class="proj-desc">Queried, cleaned, and analyzed retail datasets to surface business trends. Generated interactive dashboards for decision-maker insights.</p>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section" id="experience">
+  <div class="sec-label">Where I've worked</div>
+  <h2 class="sec-title">Experience</h2>
+  <div class="exp-list">
+    <div class="exp-item">
+      <div class="exp-date">Jan 2026 – Present</div>
+      <div>
+        <div class="exp-role">Data Analyst &amp; ICT Instructor</div>
+        <div class="exp-company">Oviprai, Dhaka</div>
+        <p class="exp-desc">Analyzed and validated datasets to support reporting and decision-making. Resolved technical and data-related issues through structured analysis, contributed to workflow improvements, and worked closely with students and stakeholders.</p>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-date">Jan 2025 – Present</div>
+      <div>
+        <div class="exp-role">Tour Guide (Part-Time)</div>
+        <div class="exp-company">Muktovromon, Dhaka</div>
+        <p class="exp-desc">Managed client communication and service coordination in dynamic environments, strengthening interpersonal skills, adaptability, and real-world problem-solving.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div style="margin-top:3rem">
+    <div class="sec-label">Education</div>
+    <h2 class="sec-title" style="margin-bottom:1rem">Academic background</h2>
+    <div class="edu-card">
+      <i class="fa-solid fa-graduation-cap edu-icon"></i>
+      <div>
+        <div class="edu-deg">B.Sc. in Computer Science and Engineering</div>
+        <div class="edu-uni">Daffodil International University</div>
+        <div class="edu-year">2022 – 2025</div>
+      </div>
+    </div>
+    <div class="cert-list">
+      <div class="cert-item"><i class="fa-solid fa-certificate"></i> Data Analyst Boot Camp — Data Solution 360</div>
+      <div class="cert-item"><i class="fa-solid fa-robot"></i> AI &amp; Machine Learning Fundamentals — Grameenphone Academy</div>
+    </div>
+  </div>
+
+  <!-- EXTRAS -->
+  <div style="margin-top:3rem">
+    <div class="sec-label">Additional</div>
+    <h2 class="sec-title" style="margin-bottom:1rem">Beyond the code</h2>
+    <div class="extras-grid">
+      <div class="extra-item">
+        <div class="extra-label">Leadership</div>
+        <div class="extra-val">Senior Executive, Belt and Road Research Center</div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-label">Club</div>
+        <div class="extra-val">Executive Member, CPC — DIU</div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-label">Languages</div>
+        <div class="extra-val">Bengali (Native) &middot; English (Fluent)</div>
+      </div>
+      <div class="extra-item">
+        <div class="extra-label">Competitive coding</div>
+        <div class="extra-val">LeetCode — Active practitioner</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="section" id="contact-section">
+  <div class="sec-label">Say hello</div>
+  <h2 class="sec-title">Let's connect</h2>
+  <p style="color:var(--muted);max-width:420px;margin:0 auto;font-size:0.9rem">I'm actively looking for Junior Software Engineer opportunities. Whether you have a role, a project, or just want to chat — reach out!</p>
+  <div class="contact-cards">
+    <a href="mailto:mostafizurrahman239583@gmail.com" class="contact-card">
+      <i class="fa-solid fa-envelope"></i>
+      <span class="contact-card-label">Email</span>
+      <span class="contact-card-val">mostafizurrahman<br>239583@gmail.com</span>
+    </a>
+    <a href="tel:+8801792309583" class="contact-card">
+      <i class="fa-solid fa-phone"></i>
+      <span class="contact-card-label">Phone</span>
+      <span class="contact-card-val">+880 1792 309583</span>
+    </a>
+    <a href="https://github.com/mostafiz225" target="_blank" class="contact-card">
+      <i class="fa-brands fa-github"></i>
+      <span class="contact-card-label">GitHub</span>
+      <span class="contact-card-val">mostafiz225</span>
+    </a>
+    <a href="https://linkedin.com" target="_blank" class="contact-card">
+      <i class="fa-brands fa-linkedin"></i>
+      <span class="contact-card-label">LinkedIn</span>
+      <span class="contact-card-val">View profile</span>
+    </a>
+    <a href="https://leetcode.com" target="_blank" class="contact-card">
+      <i class="fa-solid fa-terminal"></i>
+      <span class="contact-card-label">LeetCode</span>
+      <span class="contact-card-val">View profile</span>
+    </a>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 Mostafizur Rahman &mdash; Built with care
+</footer>
+
+</body>
+</html>
